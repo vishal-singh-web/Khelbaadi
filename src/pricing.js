@@ -20,12 +20,12 @@ export async function priceFor(pitch, date, hour) {
   let price = table.offPeak;
   if (hour >= 17) price = table.peak;
   if (hour >= 23) price = table.late;
-  price = price / 100;
 
   const special = await loadSpecialDates();
   const day = new Date(date).getDay(); // 0 = Sunday ... 6 = Saturday
   if (day === 0 || day === 6 || special.dates.includes(date)) {
     price += special.surchargePaise;
+
   }
   return price;
 }
